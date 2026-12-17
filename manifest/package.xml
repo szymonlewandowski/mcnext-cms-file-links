@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>CmsFileLinks</members>
+        <members>CmsFileLinksTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>cmsFileLinks</members>
+        <members>cmsFilePreview</members>
+        <members>cmsFileLinkResolver</members>
+        <members>cmsFileLinkCard</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>CMS_File_Links</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>CMS_File_Links</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>65.0</version>
+</Package>

@@ -1,0 +1,11 @@
+/* Same anatomy as the native Content list: header on the page background, controls under it, table in a white
+   rounded container. Colours and radii come from the SLDS styling hooks, with SLDS 1 values as fallback. */
+.head { background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 0.75rem 1rem 0.5rem; }
+.tools { display: flex; align-items: center; justify-content: space-between; padding: 0 1rem 0.75rem; }
+.controls { display: flex; align-items: center; gap: 0.5rem; }
+.kind { width: 10rem; }
+.workspace { width: 14rem; }
+.search { width: 24rem; max-width: 40vw; }
+.table { background: var(--slds-g-color-surface-container-1, #fff); border: 1px solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-3, 0.5rem); overflow: hidden; min-height: 8rem; }
+.spin { position: relative; height: 5rem; }

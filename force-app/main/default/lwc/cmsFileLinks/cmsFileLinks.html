@@ -1,0 +1,83 @@
+<template>
+    <div class="page">
+        <div class="slds-page-header head">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="standard:link" size="medium" alternative-text="File Links"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h1 class="slds-page-header__title">File Links</h1>
+                            <p class="slds-page-header__meta-text">Published CMS documents and images with their public links</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tools">
+            <span class="slds-text-body_regular slds-text-color_weak">{countText}</span>
+            <div class="controls">
+                <lightning-combobox
+                    label="File kind"
+                    variant="label-hidden"
+                    options={kinds}
+                    value={kind}
+                    onchange={handleKind}
+                    class="kind"
+                ></lightning-combobox>
+                <lightning-combobox
+                    label="Workspace"
+                    variant="label-hidden"
+                    options={workspaces}
+                    value={workspace}
+                    onchange={handleWorkspace}
+                    class="workspace"
+                ></lightning-combobox>
+                <lightning-input
+                    type="search"
+                    label="Search files"
+                    variant="label-hidden"
+                    placeholder="Search by title, file name or workspace"
+                    value={query}
+                    onchange={handleQuery}
+                    class="search"
+                ></lightning-input>
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh"
+                    title="Refresh"
+                    variant="border-filled"
+                    onclick={load}
+                    disabled={loading}
+                ></lightning-button-icon>
+            </div>
+        </div>
+
+        <div class="table">
+            <template lwc:if={error}>
+                <div class="slds-p-around_medium slds-text-color_error" role="alert">{error}</div>
+            </template>
+            <template lwc:if={loading}>
+                <div class="spin"><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></div>
+            </template>
+            <template lwc:if={emptyText}>
+                <p class="slds-p-around_medium slds-text-color_weak">{emptyText}</p>
+            </template>
+            <template lwc:if={hasRows}>
+                <lightning-datatable
+                    key-field="id"
+                    data={rows}
+                    columns={columns}
+                    hide-checkbox-column
+                    sorted-by={sortedBy}
+                    sorted-direction={sortDirection}
+                    default-sort-direction="asc"
+                    onsort={handleSort}
+                    onrowaction={handleRowAction}
+                ></lightning-datatable>
+            </template>
+        </div>
+    </div>
+</template>

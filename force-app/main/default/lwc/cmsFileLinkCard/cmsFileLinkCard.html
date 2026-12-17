@@ -1,0 +1,65 @@
+<template>
+    <div class="root slds-p-around_small">
+        <div class="slds-media slds-media_center">
+            <div class="slds-media__figure">
+                <lightning-icon icon-name={icon} size="small" alternative-text="File"></lightning-icon>
+            </div>
+            <div class="slds-media__body text">
+                <div class="slds-truncate name" title={title}>{title}</div>
+                <template lwc:if={ready}>
+                    <div class="slds-text-body_small slds-text-color_weak">
+                        <template lwc:if={size}>{size}&nbsp;·&nbsp;</template>Published&nbsp;
+                        <lightning-formatted-date-time value={publishedDate} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                    </div>
+                </template>
+            </div>
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                variant="bare"
+                alternative-text="Refresh"
+                title="Refresh"
+                onclick={load}
+                disabled={loading}
+                class="slds-m-left_x-small"
+            ></lightning-button-icon>
+        </div>
+
+        <template lwc:if={loading}>
+            <div class="spin"><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></div>
+        </template>
+
+        <template lwc:if={ready}>
+            <input class="slds-input link slds-m-top_small" type="text" readonly value={directUrl} aria-label="Direct link" onfocus={handleSelect} />
+            <div class="actions slds-m-top_x-small">
+                <lightning-button
+                    label={copyLabel}
+                    title="Copy the public download link"
+                    variant="brand"
+                    icon-name={copyIcon}
+                    onclick={handleCopy}
+                    stretch
+                    class="copy"
+                ></lightning-button>
+                <lightning-button-icon
+                    icon-name="utility:new_window"
+                    alternative-text="View file"
+                    title="View file: the public link that shows the file, in a new browser tab"
+                    variant="border-filled"
+                    onclick={handleOpen}
+                    class="slds-m-left_x-small"
+                ></lightning-button-icon>
+            </div>
+            <template lwc:if={manual}>
+                <p class="slds-text-body_small slds-text-color_error slds-m-top_xx-small" role="alert">The browser blocked copying. Select the link above and copy it by hand.</p>
+            </template>
+            <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">The direct link opens without login and downloads the published file. View file shows it in the browser.</p>
+        </template>
+
+        <template lwc:if={message}>
+            <div class="slds-scoped-notification slds-scoped-notification_light slds-media slds-media_center slds-m-top_small notice" role="status">
+                <lightning-icon icon-name={messageIcon} size="x-small" class="slds-media__figure"></lightning-icon>
+                <div class="slds-media__body slds-text-body_small">{message}</div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "CMS document: Copy public link (Marketing Cloud Next)",
+  "version": "0.3.0",
+  "description": "Adds a \"Copy link\" button next to \"Edit\" on a published CMS document that copies the direct download link and shows both public links.",
+  "content_scripts": [
+    {
+      "matches": ["https://*.lightning.force.com/*"],
+      "js": ["cms_links.user.js"],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ]
+}

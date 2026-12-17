@@ -1,0 +1,8 @@
+.root { background: var(--slds-g-color-surface-container-1, #fff); min-width: 0; }
+.text { min-width: 0; }
+.name { font-weight: 600; }
+.spin { position: relative; height: 3rem; }
+.link { font-size: 0.75rem; text-overflow: ellipsis; }
+.actions { display: flex; align-items: center; }
+.copy { flex: 1 1 auto; }
+.notice { border-radius: 0.25rem; padding: 0.5rem; }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>CmsFileLinks</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Lets a marketer use File Links (the tab and the editor card): public links of published CMS documents and images. Read-only.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>CMS File Links</label>
+    <tabSettings>
+        <tab>CMS_File_Links</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

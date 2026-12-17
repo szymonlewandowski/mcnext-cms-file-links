@@ -1,0 +1,16 @@
+<template>
+    <lightning-modal-header label={label}></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="slds-align_absolute-center">
+            <template lwc:if={failed}>
+                <p class="slds-text-color_weak slds-p-around_large slds-text-align_center">
+                    This image cannot be shown here. You may not have access to its CMS workspace.
+                    Its public link still works: close this window and use Copy direct link.
+                </p>
+            </template>
+            <template lwc:else>
+                <img src={current} alt={label} onerror={handleError} />
+            </template>
+        </div>
+    </lightning-modal-body>
+</template>
