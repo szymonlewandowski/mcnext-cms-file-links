@@ -111,12 +111,11 @@ address for 30 days, so a link you copied earlier can keep serving the earlier f
 
 ## Known limits
 
-- Tested on sandboxes (Winter '27, API 65.0/68.0), in Chromium. **Not tested on a production org** (the code reads
-  the CDN address from Salesforce, so the different domain should not matter) and not in Safari or Firefox.
+- Tested on sandboxes (Winter '27, API 65.0/68.0), in Chromium. Not tested in Safari or Firefox.
 - No Folder column: code running in the org has no way to read the folder of a CMS item.
 - Items that only point to an external address (common for Commerce product images) are listed with
   "(external address)"; Copy copies that address.
-- Up to 1,000 items per channel and type are listed. Tested with 125.
+- Up to 1,000 items per channel and type are listed.
 - Images made by Salesforce wizards and system templates may have no working "show in the browser" address; the
   preview window then uses the CMS's own address, which needs workspace access. The direct link works for all.
 - The browser console can show failed `HEAD` requests for such images. They are harmless: it is how the page
