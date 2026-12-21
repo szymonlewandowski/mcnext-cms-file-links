@@ -56,7 +56,7 @@ sf project deploy start --manifest manifest/package.xml -o my-org \
 sf org assign permset -n CMS_File_Links -o my-org
 ```
 
-`RunSpecifiedTests` runs only this repo's test class (5 tests, 100% coverage of the one class). Without it, a
+`RunSpecifiedTests` runs only this repo's test class (6 tests, 100% coverage of the one class). Without it, a
 production deploy runs every test in your org.
 In a sandbox the deploy may report 0 tests run; run them yourself to see the result:
 `sf apex run test -n CmsFileLinksTest -c -r human -o my-org`.
@@ -77,7 +77,7 @@ sf project deploy start --manifest manifest/empty-package.xml \
   --post-destructive-changes manifest/destructiveChanges.xml -o my-org
 ```
 
-Nothing else is left in the org: the tool stores no data.
+Nothing is left in the org, because the tool stores no data.
 
 ## The two links
 
@@ -87,8 +87,8 @@ Nothing else is left in the org: the tool stores no data.
 | In the browser | Shows the file | Downloads the file |
 | After you publish a new file version | The address changes (it contains a hash of the file). The old address keeps serving the old file | Copy it again: the new `v` stamp makes the CDN serve the new file |
 
-Both links are public: anyone who has one can open the file without logging in. That is how the CMS publishes
-files; this tool does not make anything public, it only shows addresses that already exist.
+Both links are public, so anyone who has one can open the file without logging in. That is how the CMS publishes
+files. The tool makes nothing public and only shows addresses that already exist.
 
 **After every new file version, copy the link again and replace it where you used it.** The CDN caches each
 address for 30 days, so a link you copied earlier can keep serving the earlier file.
@@ -102,7 +102,7 @@ address for 30 days, so a link you copied earlier can keep serving the earlier f
 - **Browser:** the page reads the public delivery record of each file from your org's own CDN domain
   (`…cdn.salesforce-experience.com`), the same record anyone on the internet can read. No other host is contacted,
   no CSP or CORS setting is needed.
-- **Permission set `CMS File Links`:** access to the Apex class and visibility of the tab. Nothing else.
+- **Permission set `CMS File Links`:** grants access to the Apex class and shows the tab, and nothing more.
 - **Who sees what:** a user with the permission set sees the titles and public links of **all** files published to
   the public channels, also from workspaces they are not a member of. Those links are public anyway, but give the
   permission set only to people who may see the list. For workspaces the user is not a member of, the Workspace
@@ -118,9 +118,9 @@ address for 30 days, so a link you copied earlier can keep serving the earlier f
 - Up to 1,000 items per channel and type are listed.
 - Images made by Salesforce wizards and system templates may have no working "show in the browser" address; the
   preview window then uses the CMS's own address, which needs workspace access. The direct link works for all.
-- The browser console can show failed `HEAD` requests for such images. They are harmless: it is how the page
-  finds out that the address does not work.
-- Unpublishing or deleting a file: not tested what happens to links already copied.
+- The browser console can show failed `HEAD` requests for such images. They are harmless, because the page
+  uses them to find out that the address does not work.
+- I did not test what happens to links already copied after you unpublish or delete a file.
 
 ## Develop
 
@@ -128,13 +128,13 @@ address for 30 days, so a link you copied earlier can keep serving the earlier f
 force-app/main/default/
   classes/CmsFileLinks.cls            list of published files (typed fields only)
   classes/CmsFileLinksTest.cls
-  lwc/cmsFileLinks/                   the tab page
+  lwc/cmsFileLinks/                   the tab page (fileList.js: filter and sort logic)
   lwc/cmsFilePreview/                 image preview window
   lwc/cmsFileLinkResolver/            shared code: reads the public record, builds both links
   lwc/cmsFileLinkCard/                optional card in the CMS editor
   tabs/CMS_File_Links.tab-meta.xml
   permissionsets/CMS_File_Links.permissionset-meta.xml
-bookmarklet/                          the browser bookmark (source, builder, tests, extension variant)
+bookmarklet/                          the browser bookmark (source, builder, tests)
 docs/index.html                       page with the draggable bookmark (GitHub Pages)
 tests/test_resolver.py                offline tests of the shared link code (python3 + node)
 manifest/                             package.xml, destructiveChanges.xml
@@ -144,13 +144,12 @@ Tests without an org:
 
 ```bash
 python3 tests/test_resolver.py
-python3 bookmarklet/test_userscript.py
 python3 bookmarklet/test_bookmarklet.py
 ```
 
 Apex tests in an org: `sf apex run test -n CmsFileLinksTest -c -r human -o my-org`.
 
-Why the Apex class returns so little: the delivery API gives the file address inside `contentBody`, which Apex
+The Apex class returns so little because the delivery API gives the file address inside `contentBody`, which Apex
 receives as an opaque object it can neither read nor serialize. So Apex returns the typed fields (title, content
 key, publication date, address of the public record) and the browser reads the file address from the public record.
 

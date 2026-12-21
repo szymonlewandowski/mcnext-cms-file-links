@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 (2026-12-21)
+
+- Install manifest lists every component (the image preview window was missing).
+- Copy shows "copy by hand" when the browser refuses, instead of failing silently.
+- Links from the CDN are accepted only from the org's CDN (or http(s) for external image addresses).
+- CDN requests give up after 15 s; Apex errors reach the page as one plain message.
+- Faster tab: one filter and sort per change, title links generated together, reading stops when the tab closes,
+  Apex pages of 250.
+- Bookmark: same direct link as the tab (18-character org Id), clear message when Salesforce changes the page,
+  address 52 KB to 19 KB. Userscript, browser extension and the Copy link button removed.
+
 ## 1.0.0 (2026-12-17)
 
 First public version.
