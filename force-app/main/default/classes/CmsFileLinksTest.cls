@@ -34,10 +34,42 @@ private class CmsFileLinksTest {
         Assert.areEqual('Workspace C', docs[0].workspace, 'the workspace name travels with the document');
     }
 
+    private class EmptySource implements CmsFileLinks.Source {
+        public List<CmsFileLinks.Doc> fetch() {
+            return new List<CmsFileLinks.Doc>();
+        }
+    }
+
+    private class InternalException extends Exception {}
+
+    private class FailingSource implements CmsFileLinks.Source {
+        public List<CmsFileLinks.Doc> fetch() {
+            throw new InternalException('internal detail 0apxx');
+        }
+    }
+
     @IsTest
     static void emptySourceGivesEmptyList() {
-        CmsFileLinks.source = null;
+        CmsFileLinks.source = new EmptySource();
         Assert.areEqual(0, CmsFileLinks.listDocuments().size());
+        Assert.isNull(CmsFileLinks.getDocument('KEYANY'));
+    }
+
+    @IsTest
+    static void failureReachesTheBrowserAsAPlainMessage() {
+        CmsFileLinks.source = new FailingSource();
+        for (Integer i = 0; i < 2; i++) {
+            try {
+                if (i == 0) {
+                    CmsFileLinks.listDocuments();
+                } else {
+                    CmsFileLinks.getDocument('KEYANY');
+                }
+                Assert.fail('a failing source must raise an error the component can show');
+            } catch (AuraHandledException e) {
+                Assert.areEqual(CmsFileLinks.READ_FAILED, e.getMessage(), 'a plain message, no internal detail');
+            }
+        }
     }
 
     @IsTest

@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Pack cms_links.user.js into a bookmarklet (one `javascript:` address) and write bookmarklet.html.
+"""Pack bookmarklet.js into a bookmarklet (one `javascript:` address) and write bookmarklet.html.
 
   python3 make_bookmarklet.py        # rewrites bookmarklet.html next to this file
 
 Why: a bookmark needs no extension and no admin rights. The marketer drags the link from bookmarklet.html to the
 bookmarks bar and clicks it on the page of a published CMS document: the direct download link of the file is copied
-and a panel on the page shows both public links. The bookmark runs the script in its
-one-shot mode (ONE_SHOT below); it adds no button and leaves nothing on the page but that panel.
-Run this again after every change of cms_links.user.js (test_bookmarklet.py fails when the page is stale).
+and a panel on the page shows both public links. Nothing stays on the page but that panel.
+Run this again after every change of bookmarklet.js (test_bookmarklet.py fails when the page is stale).
 """
 import html
 import os
@@ -50,13 +49,34 @@ says why. After you publish a new version of the file, click the bookmark again:
 """
 
 
-# Read by cms_links.user.js when it starts: run the action once instead of adding the button.
-ONE_SHOT = "window.__cmsFileLinksOneShot = true;"
+# Characters a URL may carry as they are; everything else (space, tab, line break, %, #, quotes, non-ASCII) is
+# percent-encoded. A browser drops raw tabs and line breaks from an address, so line breaks are always encoded.
+SAFE = "!*'();/?:@&=+$,[]"
+
+
+def compact(source):
+    """The script without comment lines, comment blocks that start a line, blank lines and indentation.
+
+    Safe because bookmarklet.js keeps every string on one line (test_bookmarklet.py checks it). Line breaks stay, so
+    automatic semicolons and trailing comments behave as in the source.
+    """
+    out, in_block = [], False
+    for line in source.splitlines():
+        text = line.strip()
+        if in_block:
+            in_block = "*/" not in text
+            continue
+        if text.startswith("/*"):
+            in_block = "*/" not in text
+            continue
+        if text and not text.startswith("//"):
+            out.append(text)
+    return "\n".join(out)
 
 
 def bookmarklet(source):
-    """The one-shot flag and the script, percent-encoded so comments and line breaks survive, ending in `void 0;`."""
-    return "javascript:" + quote(ONE_SHOT + "\n" + source.strip() + "\nvoid 0;", safe="")
+    """The compacted script as one `javascript:` address, ending in `void 0;` so the page stays."""
+    return "javascript:" + quote(compact(source) + "\nvoid 0;", safe=SAFE)
 
 
 def page(source):
@@ -64,7 +84,7 @@ def page(source):
 
 
 def main():
-    with open(os.path.join(HERE, "cms_links.user.js"), encoding="utf-8") as f:
+    with open(os.path.join(HERE, "bookmarklet.js"), encoding="utf-8") as f:
         source = f.read()
     out = os.path.join(HERE, "bookmarklet.html")
     with open(out, "w", encoding="utf-8") as f:

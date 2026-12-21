@@ -113,7 +113,7 @@ export default class CmsFileLinkCard extends LightningElement {
 
     async handleCopy() {
         if (!this.directUrl) return;
-        this.copied = await copyText(this.directUrl, this.template);
+        this.copied = await copyText(this.directUrl);
         this.manual = !this.copied;
     }
 

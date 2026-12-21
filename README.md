@@ -56,7 +56,7 @@ sf project deploy start --manifest manifest/package.xml -o my-org \
 sf org assign permset -n CMS_File_Links -o my-org
 ```
 
-`RunSpecifiedTests` runs only this repo's test class (5 tests, 100% coverage of the one class). Without it, a
+`RunSpecifiedTests` runs only this repo's test class (6 tests, 100% coverage of the one class). Without it, a
 production deploy runs every test in your org.
 In a sandbox the deploy may report 0 tests run; run them yourself to see the result:
 `sf apex run test -n CmsFileLinksTest -c -r human -o my-org`.
@@ -128,13 +128,13 @@ address for 30 days, so a link you copied earlier can keep serving the earlier f
 force-app/main/default/
   classes/CmsFileLinks.cls            list of published files (typed fields only)
   classes/CmsFileLinksTest.cls
-  lwc/cmsFileLinks/                   the tab page
+  lwc/cmsFileLinks/                   the tab page (fileList.js: filter and sort logic)
   lwc/cmsFilePreview/                 image preview window
   lwc/cmsFileLinkResolver/            shared code: reads the public record, builds both links
   lwc/cmsFileLinkCard/                optional card in the CMS editor
   tabs/CMS_File_Links.tab-meta.xml
   permissionsets/CMS_File_Links.permissionset-meta.xml
-bookmarklet/                          the browser bookmark (source, builder, tests, extension variant)
+bookmarklet/                          the browser bookmark (source, builder, tests)
 docs/index.html                       page with the draggable bookmark (GitHub Pages)
 tests/test_resolver.py                offline tests of the shared link code (python3 + node)
 manifest/                             package.xml, destructiveChanges.xml
@@ -144,7 +144,6 @@ Tests without an org:
 
 ```bash
 python3 tests/test_resolver.py
-python3 bookmarklet/test_userscript.py
 python3 bookmarklet/test_bookmarklet.py
 ```
 
